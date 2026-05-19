@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fonemela</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #06070A;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .gold-text {
+      background: linear-gradient(to right, #F5E6B3, #D4AF37, #8B7355);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glow {
+      box-shadow: 0 0 60px rgba(212,175,55,0.25);
+    }
+
+    .floating {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+  <!-- SOUND -->
+  <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl border-b border-white/10 bg-black/20">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+      <div class="flex items-center gap-4">
+        <img src="fonemela-logo.png" class="w-14 h-14 object-contain"/>
+
+        <div>
+          <h1 class="text-2xl font-black gold-text">
+            Fonemela
+          </h1>
+
+          <p class="text-xs tracking-[4px] text-white/50 uppercase">
+            Premium Reused Phones
+          </p>
+        </div>
+      </div>
+
+      <div class="hidden md:flex gap-10 text-white/70">
+        <a href="#">Buy</a>
+        <a href="#">Sell</a>
+        <a href="#">Exchange</a>
+        <a href="#">About</a>
+      </div>
+
+      <button onclick="playClick()"
+        class="px-6 py-3 rounded-full bg-gradient-to-r from-[#F5E6B3] via-[#D4AF37] to-[#8B7355] text-black font-bold hover:scale-105 transition-all duration-300 glow">
+        Shop Now
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center relative overflow-hidden px-6">
+
+    <div class="absolute top-20 left-20 w-[500px] h-[500px] bg-yellow-500/10 blur-[120px] rounded-full"></div>
+
+    <div class="absolute bottom-20 right-20 w-[500px] h-[500px] bg-orange-500/10 blur-[120px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center relative z-10 pt-32">
+
+      <div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 mb-8">
+          <div class="w-2 h-2 bg-[#D4AF37] rounded-full animate-pulse"></div>
+
+          <span class="text-sm text-[#F5E6B3]">
+            India's Smartest Reused Phone Platform
+          </span>
+        </div>
+
+        <h1 class="text-6xl md:text-8xl font-black leading-none mb-8">
+          Premium
+          <br/>
+
+          <span class="gold-text">
+            Phones.
+          </span>
+
+          <span class="block text-white/80 mt-4">
+            Smarter Choice.
+          </span>
+        </h1>
+
+        <p class="text-xl text-white/60 leading-relaxed max-w-xl mb-10">
+          Certified reused smartphones with flagship performance,
+          warranty protection, and unbeatable prices.
+        </p>
+
+        <div class="flex gap-5 flex-wrap">
+
+          <button onclick="playClick()"
+            class="px-8 py-4 rounded-full bg-gradient-to-r from-[#F5E6B3] via-[#D4AF37] to-[#8B7355] text-black font-bold hover:scale-105 transition-all duration-300 glow">
+            Buy Phones
+          </button>
+
+          <button onclick="playClick()"
+            class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition-all duration-300">
+            Sell Your Phone
+          </button>
+
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="relative flex justify-center">
+
+        <div class="absolute w-[450px] h-[450px] border border-white/10 rounded-full animate-spin"
+          style="animation-duration:20s"></div>
+
+        <img
+          src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1200&auto=format&fit=crop"
+          class="w-[420px] rounded-[3rem] floating glow rotate-[-8deg]"
+        />
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="py-32 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+      <div class="mb-16">
+        <p class="uppercase tracking-[5px] text-[#D4AF37] mb-3">
+          Best Deals
+        </p>
+
+        <h2 class="text-5xl md:text-6xl font-black">
+          Featured Devices
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+
+        <!-- CARD -->
+        <div class="bg-white/5 border border-white/10 rounded-[2rem] overflow-hidden hover:-translate-y-3 transition-all duration-500 hover:border-[#D4AF37]/30">
+
+          <div class="h-[420px] overflow-hidden bg-gradient-to-b from-[#D4AF37]/10 to-[#8B7355]/10">
+            <img
+              src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=1200&auto=format&fit=crop"
+              class="w-full h-full object-cover hover:scale-110 transition-all duration-700"
+            />
+          </div>
+
+          <div class="p-8">
+
+            <h3 class="text-3xl font-black mb-3">
+              iPhone 15 Pro Max
+            </h3>
+
+            <div class="flex items-center gap-4 mb-6">
+              <p class="text-4xl font-black text-[#D4AF37]">
+                ₹89,999
+              </p>
+
+              <p class="line-through text-white/30 text-xl">
+                ₹1,49,999
+              </p>
+            </div>
+
+            <button onclick="playClick()"
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#F5E6B3] via-[#D4AF37] to-[#8B7355] text-black font-black hover:scale-[1.02] transition-all duration-300">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="py-32 px-6 text-center">
+
+    <h2 class="text-6xl md:text-7xl font-black leading-tight mb-8">
+      Upgrade Smarter.
+
+      <span class="block gold-text">
+        Save Bigger.
+      </span>
+    </h2>
+
+    <p class="text-xl text-white/60 max-w-3xl mx-auto mb-12">
+      Explore premium reused phones with flagship performance at prices that actually make sense.
+    </p>
+
+    <button onclick="playClick()"
+      class="px-10 py-5 rounded-full bg-gradient-to-r from-[#F5E6B3] via-[#D4AF37] to-[#8B7355] text-black text-xl font-black hover:scale-105 transition-all duration-300 glow">
+      Explore Devices
+    </button>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-16 px-6">
+
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
+
+      <div>
+        <h2 class="text-4xl font-black gold-text mb-4">
+          Fonemela
+        </h2>
+
+        <p class="text-white/50">
+          India's smartest premium reused smartphone platform.
+        </p>
+      </div>
+
+      <div class="text-white/50">
+        support@fonemela.com
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script>
+    function playClick() {
+      const sound = document.getElementById('clickSound');
+      sound.currentTime = 0;
+      sound.volume = 0.25;
+      sound.play();
+    }
+  </script>
+
+</body>
+</html>
